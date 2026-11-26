@@ -1,0 +1,22 @@
+# secrets: WiFi password, token, certificate
+secrets.h
+.env
+*.key
+*.pem
+# build output
+build/
+managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+__pycache__/
+.vscode/
+# made by tools/make_clips.py
+firmware/main/clips/
+firmware/main/clips.c
+tools/.cache/
+tools/rhubarb/
+# your own recordings
+voice/clips/*
+!voice/clips/.gitkeep
+# made by case/case.py for renders
+case/stl/preview/

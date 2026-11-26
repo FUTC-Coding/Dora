@@ -1,0 +1,9 @@
+* text=auto
+# these run on the server
+server/** text eol=lf
+*.woff2 binary
+*.stl binary
+*.3mf binary
+*.jpg binary
+*.flac binary
+*.pcm binary

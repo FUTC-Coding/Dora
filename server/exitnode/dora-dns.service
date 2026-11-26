@@ -1,0 +1,18 @@
+[Unit]
+Description=DORA: resolver for the exit node
+Requires=dora-nft.service
+After=dora-nft.service network-online.target
+StartLimitIntervalSec=0
+Wants=network-online.target
+
+[Service]
+RuntimeDirectory=dora-dns
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/opt/dora/dnsmasq-dora.conf --pid-file= --log-facility=-
+Restart=always
+RestartSec=200ms
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

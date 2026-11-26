@@ -1,0 +1,21 @@
+[Unit]
+Description=DORA: byte counters for the anger engine
+After=dora-nft.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/dora/dora_counters.py
+Restart=always
+RestartSec=2
+CapabilityBoundingSet=CAP_NET_ADMIN
+RuntimeDirectory=dora-counters
+RuntimeDirectoryMode=0755
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

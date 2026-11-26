@@ -1,0 +1,12 @@
+[Unit]
+Description=Faster UDP forwarding for the Tailscale exit node (tailscale.com/s/ethtool-config-udp-gro)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/opt/dora/gro.sh
+
+[Install]
+WantedBy=multi-user.target

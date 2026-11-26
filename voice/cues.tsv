@@ -1,0 +1,35 @@
+id	mood	cues
+happy3	happy	tilt@start:0.9; wide@scrolling
+stopped1	happy	lean@start; wide@functional
+boot	happy	wide@start:0.7; squint@watching
+stopped2	happy	sigh@Finally; smug@hitman
+stopped3	happy	wide@start; tilt@put
+stopped4	happy	tilt@proud
+annoyed1	annoyed	sideeye@start; lean@Instagram
+annoyed2	annoyed	sigh@start; sideeye@calculator
+annoyed3	annoyed	squint@start; lean@know
+annoyed4	annoyed	wide@start:0.6; eyeroll@Okay; sideeye@scrolling
+annoyed5	annoyed	smug@start; eyeroll@proud
+annoyed6	annoyed	sideeye@start; eyeroll@yacht; smug@alone
+annoyed7	annoyed	tilt@start; squint@China; lean@right
+open	annoyed	squint@sensors; lean@gamble
+open2	annoyed	sideeye@start; squint@better
+open3	annoyed	eyeroll@start
+angry5	angry	squint@start; eyeroll@influencer; vein@today
+angry6	angry	squint@start; furious@what; vein@what; steam@fuck
+yell1	furious	vein@start; lean@phone; steam@nostril
+yell3	furious	vein@start; lean@eat; steam@router
+yell10	furious	vein@start; steam@calling
+yell11	furious	lean@start; steam@grass
+yell18	furious	vein@start; steam@short
+rant3	annoyed	sigh@start; angry@purpose; squint@watch; furious@HATE; vein@HATE; steam@HERE
+rant5	angry	squint@start; sideeye@hands; furious@care; vein@care; steam@figure
+rant7	annoyed	sigh@start; angry@fucking; vein@fucking; furious@no; steam@stuck
+rant8	angry	squint@start; lean@police
+threat1	angry	squint@start; lean@beat; vein@beat
+reopen1	angry	squint@start; wide@back; vein@back
+reopen2	annoyed	tilt@start; smug@dignity
+morning	annoyed	squint@start; eyeroll@Bold
+latenight	angry	wide@middle; lean@sleep
+tiktok	angry	wide@start:0.6; squint@smell; sweat@rotting
+longscroll	annoyed	sigh@start; sweat@aged

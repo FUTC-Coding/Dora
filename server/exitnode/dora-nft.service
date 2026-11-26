@@ -1,0 +1,13 @@
+[Unit]
+Description=DORA: byte counters for the exit node
+After=nftables.service
+Before=dora-dns.service tailscaled.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /opt/dora/dora.nft
+ExecReload=/usr/sbin/nft -f /opt/dora/dora.nft
+
+[Install]
+WantedBy=multi-user.target

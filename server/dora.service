@@ -1,0 +1,23 @@
+[Unit]
+Description=DORA: server, anger engine and dashboard
+After=network.target dora-counters.service
+
+[Service]
+EnvironmentFile=/etc/dora/dora.env
+ExecStart=/usr/bin/python3 -B /opt/dora/dora_server.py
+LoadCredential=token:/etc/dora/token
+Restart=always
+RestartSec=2
+DynamicUser=yes
+StateDirectory=dora
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

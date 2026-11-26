@@ -1,0 +1,33 @@
+# Bytes per watched app through the exit node. dnsmasq adds the IPs it hands out for an app's domains to
+# the app's set (dnsmasq-dora.conf); nothing else is recorded. Read: nft -j list counters table inet dora
+# An address is forgotten after an hour without traffic, in case it moves on to another site. Only traffic
+# from the phone renews it ("update"): a new lookup of an address already in the set does not.
+table inet dora
+delete table inet dora
+table inet dora {
+    set instagram4 { type ipv4_addr; size 4096; flags dynamic,timeout; timeout 1h; }
+    set instagram6 { type ipv6_addr; size 4096; flags dynamic,timeout; timeout 1h; }
+    set tiktok4    { type ipv4_addr; size 4096; flags dynamic,timeout; timeout 1h; }
+    set tiktok6    { type ipv6_addr; size 4096; flags dynamic,timeout; timeout 1h; }
+
+    counter instagram_up   { }
+    counter instagram_down { }
+    counter tiktok_up      { }
+    counter tiktok_down    { }
+    counter all_up         { }
+    counter all_down       { }
+
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+        iifname "tailscale0" counter name all_up
+        oifname "tailscale0" counter name all_down
+        iifname "tailscale0" ip  daddr @instagram4 counter name instagram_up update @instagram4 { ip daddr }
+        iifname "tailscale0" ip6 daddr @instagram6 counter name instagram_up update @instagram6 { ip6 daddr }
+        oifname "tailscale0" ip  saddr @instagram4 counter name instagram_down
+        oifname "tailscale0" ip6 saddr @instagram6 counter name instagram_down
+        iifname "tailscale0" ip  daddr @tiktok4 counter name tiktok_up update @tiktok4 { ip daddr }
+        iifname "tailscale0" ip6 daddr @tiktok6 counter name tiktok_up update @tiktok6 { ip6 daddr }
+        oifname "tailscale0" ip  saddr @tiktok4 counter name tiktok_down
+        oifname "tailscale0" ip6 saddr @tiktok6 counter name tiktok_down
+    }
+}
